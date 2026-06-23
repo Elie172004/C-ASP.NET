@@ -1,0 +1,872 @@
+/* =============================================================================
+   Student Internship Management System — Modern Theme
+   Link AFTER styles.css in each .aspx <head>:
+   <link rel="stylesheet" href="site-theme.css" />
+   Add a body class per page (see bottom of this file).
+   No C# changes required.
+   ============================================================================= */
+
+:root {
+    --theme-primary: #1e3a5f;
+    --theme-primary-light: #2c5282;
+    --theme-accent: #3b82f6;
+    --theme-accent-hover: #2563eb;
+    --theme-success: #10b981;
+    --theme-text-light: #f1f5f9;
+    --theme-text-muted: #cbd5e1;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --overlay-dark: rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --radius: 12px;
+    --nav-height: 56px;
+}
+
+/* --- Background + overlay (per-page body class) --- */
+body[class^="page-"],
+body[class*=" page-"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 !important;
+    color: var(--theme-text-light);
+    background-color: #0f172a !important;
+    line-height: 1.6;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Photo layer (behind overlay) — Pexels URLs load reliably in browsers */
+body[class^="page-"]::after,
+body[class*=" page-"]::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-color: #0f172a;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+body[class^="page-"]::before,
+body[class*=" page-"]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-dark);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-dashboard::after {
+    background-image: url('https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-student::after {
+    background-image: url('https://images.pexels.com/photos/289737/pexels-photo-289737.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-internship::after {
+    background-image: url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-assignment::after {
+    background-image: url('https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-attendance::after {
+    background-image: url('https://images.pexels.com/photos/5905442/pexels-photo-5905442.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-menu::after {
+    background-image: url('https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-search::after {
+    background-image: url('https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-display::after {
+    background-image: url('https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.page-modify::after {
+    background-image: url('https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+/* --- Navigation --- */
+.app-navbar,
+header,
+main,
+.page-footer,
+.notification-container {
+    position: relative;
+    z-index: 1;
+}
+
+.app-navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 0 24px;
+    min-height: var(--nav-height);
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.nav-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.nav-brand:hover {
+    color: var(--theme-accent);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 4px 8px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(59, 130, 246, 0.35);
+    color: #fff;
+}
+
+/* --- Page header (below navbar) --- */
+body[class^="page-"] header,
+body[class*=" page-"] header {
+    background: transparent;
+    box-shadow: none;
+    padding: 28px 20px 8px;
+    text-align: center;
+}
+
+body[class^="page-"] header h1,
+body[class*=" page-"] header h1 {
+    color: #fff;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    margin: 0;
+}
+
+/* --- Layout --- */
+body[class^="page-"] main,
+body[class*=" page-"] main {
+    padding: 16px 20px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body[class^="page-"] .container,
+body[class*=" page-"] .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    overflow: visible;
+}
+
+body[class^="page-"] form,
+body[class^="page-"] main,
+body[class*=" page-"] form,
+body[class*=" page-"] main {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* --- Glass cards (forms only — not dashboard stats/tables) --- */
+body[class^="page-"] .card,
+body[class^="page-"] .students-section,
+body[class*=" page-"] .card,
+body[class*=" page-"] .students-section {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+/* Stat cards & grid table wrapper — default solid (no white glass) */
+body[class^="page-"] .stat-card,
+body[class^="page-"] .grid-container,
+body[class*=" page-"] .stat-card,
+body[class*=" page-"] .grid-container {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #1e293b;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+body[class^="page-"] .card-header,
+body[class^="page-"] .section-title,
+body[class*=" page-"] .card-header,
+body[class*=" page-"] .section-title {
+    color: #fff;
+    border-bottom-color: rgba(59, 130, 246, 0.6);
+}
+
+body[class^="page-"] .card-header,
+body[class*=" page-"] .card-header {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(59, 130, 246, 0.5);
+}
+
+body[class^="page-"] .section-title,
+body[class*=" page-"] .section-title {
+    font-size: 1.5rem;
+    margin: 8px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(59, 130, 246, 0.5);
+}
+
+body[class^="page-"] .students-section,
+body[class*=" page-"] .students-section {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+body[class^="page-"] .students-section h3,
+body[class*=" page-"] .students-section h3 {
+    color: #fff;
+}
+
+/* --- Dashboard stats --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.stat-number {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--theme-text-muted);
+    font-weight: 500;
+}
+
+/* --- Dashboard: clear statistics, no white anywhere --- */
+body.page-dashboard .stat-card {
+    padding: 24px 20px;
+}
+
+body.page-dashboard .stat-number {
+    color: #38bdf8;
+    text-shadow: none;
+}
+
+body.page-dashboard .stat-label {
+    color: #f1f5f9;
+    font-size: 1.05rem;
+}
+
+body.page-dashboard .section-title {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.page-dashboard table,
+body.page-dashboard table.grid-view,
+body.page-dashboard .grid-container table {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+body.page-dashboard table.grid-view th,
+body.page-dashboard table th {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #fff !important;
+}
+
+body.page-dashboard table.grid-view td,
+body.page-dashboard table td {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+body.page-dashboard table.grid-view tr,
+body.page-dashboard table.grid-view tr.grid-view-row,
+body.page-dashboard table.grid-view tr.grid-view-alt-row {
+    background-color: #1e293b !important;
+}
+
+body.page-dashboard table.grid-view tr:nth-child(even) td,
+body.page-dashboard table.grid-view tr.grid-view-alt-row td {
+    background: #273549 !important;
+    background-color: #273549 !important;
+}
+
+body.page-dashboard table.grid-view tr:hover td {
+    background: #334155 !important;
+    background-color: #334155 !important;
+}
+
+body.page-dashboard table.grid-view p,
+body.page-dashboard .grid-container p {
+    color: #cbd5e1 !important;
+    background: transparent !important;
+}
+
+body.page-dashboard .error-message,
+body.page-dashboard .success-message {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* --- Forms --- */
+body[class^="page-"] .form-group label,
+body[class*=" page-"] .form-group label {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+body[class^="page-"] .form-control,
+body[class^="page-"] select.form-control,
+body[class*=" page-"] .form-control,
+body[class*=" page-"] select.form-control {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(15, 23, 42, 0.55);
+    color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[class^="page-"] .form-control:focus,
+body[class*=" page-"] .form-control:focus {
+    outline: none;
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+body[class^="page-"] .form-control::placeholder,
+body[class*=" page-"] .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body[class^="page-"] select.form-control option,
+body[class*=" page-"] select.form-control option {
+    background: #1e293b;
+    color: #fff;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.validation-error {
+    color: #fca5a5 !important;
+    font-size: 0.875rem;
+    margin-top: 6px;
+    display: block;
+}
+
+/* --- Buttons --- */
+body[class^="page-"] .btn,
+body[class*=" page-"] .btn,
+body[class^="page-"] input[type="submit"].btn,
+body[class*=" page-"] input[type="submit"].btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-primary-light) 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+body[class^="page-"] .btn:hover,
+body[class*=" page-"] .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    background: linear-gradient(135deg, var(--theme-accent-hover) 0%, var(--theme-primary) 100%);
+    color: #fff;
+}
+
+body[class^="page-"] .btn-success,
+body[class*=" page-"] .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+}
+
+body[class^="page-"] .btn-success:hover,
+body[class*=" page-"] .btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+body[class^="page-"] .btn-secondary,
+body[class*=" page-"] .btn-secondary {
+    background: rgba(100, 116, 139, 0.85);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+body[class^="page-"] .btn-info,
+body[class*=" page-"] .btn-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);
+}
+
+.btn-group {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-group .btn {
+    margin-right: 0;
+}
+
+/* --- GridView / tables --- */
+.grid-container {
+    overflow-x: auto;
+    padding: 20px !important;
+}
+
+body[class^="page-"] table.grid-view,
+body[class*=" page-"] table.grid-view {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+body[class^="page-"] table.grid-view th,
+body[class*=" page-"] table.grid-view th {
+    background: rgba(30, 58, 95, 0.95) !important;
+    color: #fff !important;
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+    border: none;
+}
+
+body[class^="page-"] table.grid-view td,
+body[class*=" page-"] table.grid-view td {
+    padding: 12px;
+    border-bottom: 1px solid #334155;
+    color: #f1f5f9;
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+}
+
+body[class^="page-"] table.grid-view tr:nth-child(even) td,
+body[class*=" page-"] table.grid-view tr:nth-child(even) td {
+    background: #273549 !important;
+    background-color: #273549 !important;
+}
+
+body[class^="page-"] table.grid-view tr:hover td,
+body[class*=" page-"] table.grid-view tr:hover td {
+    background: #334155 !important;
+    background-color: #334155 !important;
+}
+
+body[class^="page-"] .grid-view .EmptyDataRow td,
+body[class*=" page-"] .grid-view .EmptyDataRow td,
+body[class^="page-"] table.grid-view p,
+body[class*=" page-"] table.grid-view p {
+    color: var(--theme-text-muted) !important;
+}
+
+/* --- Messages --- */
+body[class^="page-"] .error-message,
+body[class^="page-"] .success-message,
+body[class*=" page-"] .error-message,
+body[class*=" page-"] .success-message {
+    backdrop-filter: blur(6px);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+body[class^="page-"] .message-container,
+body[class*=" page-"] .message-container {
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+}
+
+/* --- Status badges --- */
+.status-open { color: #6ee7b7 !important; }
+.status-full { color: #fcd34d !important; }
+.status-closed { color: #fca5a5 !important; }
+
+/* --- Checkboxes (assignment page) --- */
+.student-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+body[class^="page-"] .checkbox-item label,
+body[class*=" page-"] .checkbox-item label,
+body[class^="page-"] table[id*="cblStudents"] label,
+body[class*=" page-"] table[id*="cblStudents"] label {
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+/* --- Form container width --- */
+.form-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .app-navbar {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    body[class^="page-"] main,
+    body[class*=" page-"] main {
+        padding: 12px 14px 32px;
+    }
+
+    body[class^="page-"] .card,
+    body[class^="page-"] .stat-card,
+    body[class*=" page-"] .card,
+    body[class*=" page-"] .stat-card {
+        padding: 20px 16px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Fixed background can jank on mobile — scroll with content */
+    body[class^="page-"],
+    body[class*=" page-"] {
+        background-attachment: scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card,
+    .btn {
+        transition: none;
+    }
+}
+
+/* =============================================================================
+   Main Menu (menu.aspx)
+   ============================================================================= */
+body.page-menu .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 48px;
+}
+
+body.page-menu header {
+    padding: 24px 20px 12px;
+}
+
+body.page-menu .welcome-section {
+    text-align: center;
+    padding: 40px 28px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(30, 58, 95, 0.45);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+body.page-menu .welcome-section h1 {
+    color: #fff;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 12px;
+}
+
+body.page-menu .welcome-section p {
+    font-size: 1.15rem;
+    color: var(--theme-text-muted);
+    opacity: 1;
+}
+
+body.page-menu .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+}
+
+body.page-menu .menu-item {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.page-menu .menu-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.page-menu .menu-icon {
+    font-size: 2.75rem;
+    margin-bottom: 12px;
+}
+
+body.page-menu .menu-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+body.page-menu .menu-description {
+    color: var(--theme-text-muted);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+}
+
+body.page-menu .menu-link,
+body.page-menu a.menu-link {
+    display: inline-block;
+    padding: 11px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff !important;
+    background: linear-gradient(135deg, var(--theme-accent) 0%, var(--theme-primary-light) 100%);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+body.page-menu .menu-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    color: #fff !important;
+}
+
+/* =============================================================================
+   Search, Display, Modify — shared extras
+   ============================================================================= */
+body[class^="page-"] h2,
+body[class^="page-"] h3,
+body[class*=" page-"] h2,
+body[class*=" page-"] h3 {
+    color: #fff;
+}
+
+body[class^="page-"] .search-section,
+body[class^="page-"] .results-container,
+body[class^="page-"] .filter-section,
+body[class*=" page-"] .search-section,
+body[class*=" page-"] .results-container,
+body[class*=" page-"] .filter-section {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.search-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.search-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-group label {
+    display: block;
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.search-input {
+    flex: 2;
+    min-width: 260px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+}
+
+body[class^="page-"] .radio-item label,
+body[class*=" page-"] .radio-item label,
+body[class^="page-"] .radio-item input + label,
+body[class*=" page-"] .radio-item span {
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.no-results,
+.no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--theme-text-muted) !important;
+}
+
+.filter-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-badge.status-open,
+.status-badge.open {
+    background: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+}
+
+.status-badge.status-full,
+.status-badge.full {
+    background: rgba(251, 191, 36, 0.25);
+    color: #fcd34d;
+}
+
+.status-badge.status-closed,
+.status-badge.closed {
+    background: rgba(248, 113, 113, 0.25);
+    color: #fca5a5;
+}
